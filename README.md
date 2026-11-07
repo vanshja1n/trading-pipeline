@@ -286,39 +286,245 @@ Potential future development includes:
 
 The focus is on improving **reliability, validation, and realistic execution modeling** rather than simply adding more features.
 
----
+# 💻 Installation & Quick Start
 
-# 💻 Installation
+Follow the steps below to set up Trading Pipeline locally.
 
-Clone the repository:
+## 1. Clone the Repository
 
 ```bash
 git clone https://github.com/vanshja1n/trading-pipeline.git
 cd trading-pipeline
 ```
 
-Create and activate a virtual environment:
+## 2. Create a Virtual Environment
+
+Creating a virtual environment keeps the project's dependencies isolated from your system Python installation.
 
 ```bash
 python3 -m venv .venv
+```
+
+## 3. Activate the Virtual Environment
+
+### macOS / Linux
+
+```bash
 source .venv/bin/activate
 ```
 
-Install the project dependencies:
+### Windows
+
+```powershell
+.venv\Scripts\activate
+```
+
+After activation, your terminal should show something similar to:
+
+```text
+(.venv) user@computer trading-pipeline %
+```
+
+## 4. Install Dependencies
+
+Install all required Python packages:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the Streamlit application using the project's configured entry point.
+The project currently uses dependencies including:
+
+- `alpaca-py`
+- `numpy`
+- `pandas`
+- `pytest`
+- `python-dotenv`
+- `yfinance`
+- `streamlit`
+- `plotly`
+- `pyyaml`
+
+## 5. Configure Environment Variables
+
+If you are using APIs that require credentials, create a `.env` file in the project root.
+
+Example:
+
+```env
+ALPACA_API_KEY=your_api_key
+ALPACA_SECRET_KEY=your_secret_key
+```
+
+Never commit real API credentials to GitHub.
+
+Add the following to `.gitignore`:
+
+```gitignore
+.env
+.venv/
+__pycache__/
+*.pyc
+```
+
+## 6. Verify the `autotrade` Package
+
+Before launching the application, verify that Python can find the project's local package:
+
+```bash
+python -c "import autotrade; print(autotrade.__file__)"
+```
+
+A successful result should point to the project's `autotrade/__init__.py` file.
 
 For example:
 
+```text
+/path/to/trading-pipeline/autotrade/__init__.py
+```
+
+## 7. Start the Streamlit Dashboard
+
+From the **project root**, run:
+
 ```bash
+PYTHONPATH="$PWD" streamlit run app/main.py
+```
+
+Alternatively:
+
+```bash
+export PYTHONPATH="$PWD"
 streamlit run app/main.py
 ```
 
+The dashboard should start at:
+
+```text
+http://localhost:8501
+```
+
+You can then open the URL in your browser.
+
+### Windows PowerShell
+
+Use:
+
+```powershell
+$env:PYTHONPATH = (Get-Location).Path
+streamlit run app/main.py
+```
+
+## 8. Run Tests
+
+Run the project's test suite with:
+
+```bash
+pytest
+```
+
+For detailed test output:
+
+```bash
+pytest -v
+```
+
+## 9. Typical Development Workflow
+
+Once the project is installed, the normal development workflow is:
+
+```bash
+cd trading-pipeline
+source .venv/bin/activate
+pip install -r requirements.txt
+PYTHONPATH="$PWD" streamlit run app/main.py
+```
+
+Then use the Streamlit dashboard to perform market-data analysis, configure strategies, run backtests, and evaluate portfolio and risk metrics.
+
 ---
+
+# 🧪 Troubleshooting
+
+### `ModuleNotFoundError: No module named 'autotrade'`
+
+If you see:
+
+```text
+ModuleNotFoundError: No module named 'autotrade'
+```
+
+make sure you are running the command from the **Trading Pipeline project root**.
+
+Then run:
+
+```bash
+export PYTHONPATH="$PWD"
+streamlit run app/main.py
+```
+
+Or, on macOS/Linux, use the shorter one-line command:
+
+```bash
+PYTHONPATH="$PWD" streamlit run app/main.py
+```
+
+You can also verify the package directly:
+
+```bash
+python -c "import autotrade; print(autotrade.__file__)"
+```
+
+### Market Data Timeout
+
+You may occasionally see messages such as:
+
+```text
+Snapshot fetch timed out or failed for RELIANCE
+```
+
+This can occur because of:
+
+- Network connectivity
+- Market-data provider availability
+- API rate limits
+- Temporary provider outages
+- Symbol/data-source issues
+- Market hours or data availability
+
+A data-provider timeout does not necessarily mean the application itself has failed.
+
+### Streamlit Deprecation Warnings
+
+If Streamlit reports a warning about:
+
+```text
+use_container_width
+```
+
+this is a UI/API compatibility warning rather than a trading-pipeline failure. The application may continue running normally.
+
+---
+
+# 🚀 Quick Start
+
+For experienced users, the complete setup can be reduced to:
+
+```bash
+git clone https://github.com/vanshja1n/trading-pipeline.git
+cd trading-pipeline
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+PYTHONPATH="$PWD" streamlit run app/main.py
+```
+
+Then open:
+
+```text
+http://localhost:8501
+```
+
 
 # 📊 Project Status
 
